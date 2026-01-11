@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Global Count Trading</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <h1>Global Count Trading</h1>
+  <p class="subtitle">Contribution & Savings Platform</p>
+</header>
+
+<nav>
+  <button onclick="show('login')">Login</button>
+  <button onclick="show('register')">Register</button>
+  <button onclick="show('dashboard')">Dashboard</button>
+  <button onclick="show('admin')">Admin</button>
+</nav>
+
+<main>
+<section id="login" class="card">
+  <h2>Login</h2>
+  <input id="l_email" placeholder="Email"/>
+  <input id="l_pass" type="password" placeholder="Password"/>
+  <button onclick="login()">Login</button>
+</section>
+
+<section id="register" class="card hidden">
+  <h2>Register</h2>
+  <input id="r_name" placeholder="Full Name"/>
+  <input id="r_email" placeholder="Email"/>
+  <input id="r_pass" type="password" placeholder="Password"/>
+  <button onclick="register()">Create Account</button>
+</section>
+
+<section id="dashboard" class="card hidden">
+  <h2>User Dashboard</h2>
+  <p><b>Name:</b> <span id="u_name"></span></p>
+  <p><b>Account Number:</b> <span id="u_acct"></span></p>
+  <p><b>Balance:</b> ₦<span id="u_bal">0</span></p>
+
+  <h3>Contribute</h3>
+  <select id="plan">
+    <option value="10000">₦10,000</option>
+    <option value="100000">₦100,000</option>
+    <option value="200000">₦200,000</option>
+    <option value="300000">₦300,000</option>
+    <option value="400000">₦400,000</option>
+    <option value="500000">₦500,000</option>
+    <option value="600000">₦600,000</option>
+  </select>
+  <button onclick="contribute()">Join Pool</button>
+
+  <h3>Pool Status (11 members)</h3>
+  <ul id="pool"></ul>
+
+  <h3>Withdraw</h3>
+  <input id="w_amt" type="number" placeholder="Amount"/>
+  <button onclick="withdraw()">Request Withdrawal</button>
+</section>
+
+<section id="admin" class="card hidden">
+  <h2>Admin Panel</h2>
+  <p><b>Admin Balance:</b> ₦<span id="a_bal">0</span></p>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Acct</th><th>Balance</th><th>Status</th></tr>
+    </thead>
+    <tbody id="admin_users"></tbody>
+  </table>
+</section>
+</main>
+
+<footer>
+  <small>© Global Count Trading • Owner: Olawale Abdul‑Ganiyu • Legal Prototype</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
